@@ -1,0 +1,41 @@
+{
+  "eos_id": "eos9f6t",
+  "slug": "chemprop-sars-cov-inhibition",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "extracted",
+  "caveat": "The target is the 3CL protease of SARS-CoV (2003), not SARS-CoV-2, in a single-test screen at 6 uM. Only 405 of 290,726 compounds (0.14%) are active. Training balanced the classes, so the score is not a probability of activity.",
+  "licence_note": "The screen is PubChem AID 1706, run by the Scripps Research Institute Molecular Screening Center (MLPCN). The training table was copied from the GitHub repository yangkevin2/coronavirus_data, which has no licence file.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "activity",
+      "status": "extracted",
+      "file": "data/activity.csv",
+      "n_rows": 290726,
+      "n_positives": 405,
+      "label_type": "binarised",
+      "label_rule": "1: inhibition of SARS-CoV 3CL protease at 6 uM above the mean of all compounds plus 3 standard deviations (about 12.2%)",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/yangkevin2/coronavirus_data/blob/d507aac199746ddd0497ff09e2e8149c86454650/data/AID1706_binarized_sars.csv",
+      "source_key": "columns smiles and activity",
+      "dataset_url": "https://pubchem.ncbi.nlm.nih.gov/bioassay/1706",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "confidence": "high",
+      "evidence": "The command line saved in the five checkpoints names AID1706_binarized_sars.csv, a random 0.9/0.1/0.0 split, 5 folds and class balance; their train_data_size is 261,653, 90% of 290,726. The file equals the source row by row. PubChem AID 1706 gives the same counts, the same 405 actives and the cut rule.",
+      "note": "The model averages 5 networks, each trained on a different random 90% of this table (261,653 rows) with the other 10% for validation, so there is no test set. Rebuilding the splits from seeds 0 to 4 leaves 3 inactive compounds in no training split. With class balance, each epoch used all positives of the split and about as many negatives drawn at random, so each network saw only a small part of its negatives; which ones cannot be rebuilt. The cut was set by the depositors of the screen. One input of the networks is 200 RDKit descriptors, scaled with curves that the descriptastorus package fitted on 100,000 compounds of the Novartis internal catalogue (Yang et al. 2019), which are not public."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
